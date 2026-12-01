@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --surface-canvas-light: #f8fafc;
+  --surface-canvas-dark: #090d16;
+  --surface-card-light: #ffffff;
+  --surface-card-dark: #111827;
+  --surface-elevated-light: #f1f5f9;
+  --surface-elevated-dark: #1e293b;
+  --surface-hover-light: #f1f5f9;
+  --surface-hover-dark: #192234;
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f1f5f9;
+  --text-secondary-light: #475569;
+  --text-secondary-dark: #94a3b8;
+  --text-muted-light: #64748b;
+  --text-muted-dark: #94a3b8;
+
+  --border-subtle-light: #e2e8f0;
+  --border-subtle-dark: #1f2937;
+  --border-strong-light: #cbd5e1;
+  --border-strong-dark: #334155;
+
+  --brand-accent-light: #059669;
+  --brand-accent-dark: #34d399;
+  --brand-accent-hover-light: #047857;
+  --brand-accent-hover-dark: #10b981;
+  --brand-accent-soft-light: #ecfdf5;
+  --brand-accent-soft-dark: #064e3b;
+
+  --danger-light: #dc2626;
+  --danger-dark: #f87171;
+  --danger-soft-light: #fef2f2;
+  --danger-soft-dark: #450a0a;
+
+  --scrollbar-track-light: #e2e8f0;
+  --scrollbar-track-dark: #0f172a;
+  --scrollbar-thumb-light: #94a3b8;
+  --scrollbar-thumb-dark: #475569;
+
+  /* Default tokens (light, with prefers-color-scheme fallback below) */
+  --surface-canvas: var(--surface-canvas-light);
+  --surface-card: var(--surface-card-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --surface-hover: var(--surface-hover-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --brand-accent: var(--brand-accent-light);
+  --brand-accent-hover: var(--brand-accent-hover-light);
+  --brand-accent-soft: var(--brand-accent-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  @media (prefers-color-scheme: dark) {
+    --surface-canvas: var(--surface-canvas-dark);
+    --surface-card: var(--surface-card-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --brand-accent: var(--brand-accent-dark);
+    --brand-accent-hover: var(--brand-accent-hover-dark);
+    --brand-accent-soft: var(--brand-accent-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --surface-canvas: light-dark(var(--surface-canvas-light), var(--surface-canvas-dark));
+    --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --brand-accent: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
+    --brand-accent-hover: light-dark(var(--brand-accent-hover-light), var(--brand-accent-hover-dark));
+    --brand-accent-soft: light-dark(var(--brand-accent-soft-light), var(--brand-accent-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--brand-accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme-branched icons & logo treatments without JS class toggling */
+.theme-show-when-dark {
+  display: none;
+}
+.theme-show-when-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-dark {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-dark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-light {
+  display: none;
+}
+
+/* Visually hidden utility keeping content accessible to screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Modal dialog scroll containment & styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--text-primary);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  max-width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(2 6 23 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Form post-interaction validation */
+.field-error-msg {
+  display: none;
+  color: var(--danger);
+}
+
+:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger) !important;
+  background-color: var(--danger-soft);
+}
+
+:is(:user-invalid, .user-invalid-fallback) ~ .field-error-msg,
+.field-group:has(:is(:user-invalid, .user-invalid-fallback)) .field-error-msg {
+  display: flex;
+}
+
+:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--brand-accent) !important;
+}
+
+/* Responsive container-aware employee table */
+.employee-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.employee-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.employee-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.employee-table th:has(> button) {
+  padding: 0;
+}
+
+/* Sort indicator arrows driven solely by th[aria-sort] */
+.sort-indicator {
+  opacity: 0.35;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+th[aria-sort="ascending"] .sort-indicator {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+th[aria-sort="descending"] .sort-indicator {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+@container (width < 640px) {
+  .employee-table,
+  .employee-table thead,
+  .employee-table tbody,
+  .employee-table tr,
+  .employee-table th,
+  .employee-table td {
+    display: block;
+  }
+
+  .employee-table thead {
+    display: none;
+  }
+
+  .employee-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    background-color: var(--surface-card);
+    padding: 0.5rem 0;
+  }
+
+  .employee-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-inline-end: 0.5rem;
+  }
+}
+
+/* Toast notifications via Popover API */
+.toast-popover {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  max-inline-size: min(26rem, calc(100vw - 2rem));
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 200ms ease, transform 200ms ease, display 200ms ease, overlay 200ms ease;
+  transition-behavior: allow-discrete;
+}
+
+.toast-popover:is(:popover-open, .\:popover-open) {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .toast-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-popover,
+  .sort-indicator {
+    transition: none;
+  }
+}
+
+/* Theme-aware seniority badges */
+.badge-intern {
+  background-color: light-dark(#e0f2fe, rgb(14 165 233 / 0.16));
+  color: light-dark(#0369a1, #7dd3fc);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(14 165 233 / 0.25), rgb(56 189 248 / 0.3));
+}
+.badge-junior {
+  background-color: light-dark(#d1fae5, rgb(16 185 129 / 0.16));
+  color: light-dark(#047857, #6ee7b7);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(16 185 129 / 0.25), rgb(52 211 153 / 0.3));
+}
+.badge-mid {
+  background-color: light-dark(#fef3c7, rgb(245 158 11 / 0.16));
+  color: light-dark(#b45309, #fcd34d);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(245 158 11 / 0.25), rgb(251 191 36 / 0.3));
+}
+.badge-senior {
+  background-color: light-dark(#ede9fe, rgb(139 92 246 / 0.18));
+  color: light-dark(#6d28d9, #c4b5fd);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(139 92 246 / 0.25), rgb(167 139 250 / 0.3));
+}
+.badge-default {
+  background-color: light-dark(#f1f5f9, rgb(148 163 184 / 0.16));
+  color: light-dark(#475569, #cbd5e1);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(100 116 139 / 0.22), rgb(148 163 184 / 0.28));
+}

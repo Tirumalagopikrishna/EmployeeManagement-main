@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: employee-management-api
+    runtime: node
+    rootDir: mern/server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ATLAS_URI
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
